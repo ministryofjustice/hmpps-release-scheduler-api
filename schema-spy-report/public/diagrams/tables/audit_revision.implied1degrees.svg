@@ -49,59 +49,59 @@
 <g id="node2" class="node">
 <title>audit_revision</title>
 <g id="a_node2"><a xlink:href="../../tables/audit_revision.html" xlink:title="audit_revision" target="_top">
-<polygon fill="#ffffff" stroke="transparent" points="8,-136.7 8,-336.7 243,-336.7 243,-136.7 8,-136.7"/>
-<polygon fill="#f5f5f5" stroke="transparent" points="10.5,-311.7 10.5,-334.7 241.5,-334.7 241.5,-311.7 10.5,-311.7"/>
-<polygon fill="none" stroke="#000000" points="10.5,-311.7 10.5,-334.7 241.5,-334.7 241.5,-311.7 10.5,-311.7"/>
-<text text-anchor="start" x="15.5" y="-320.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#000000">audit_revision</text>
-<text text-anchor="start" x="206.5437" y="-319.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">[table]</text>
-<polygon fill="none" stroke="#000000" points="10.5,-289.7 10.5,-311.7 144.5,-311.7 144.5,-289.7 10.5,-289.7"/>
-<image xlink:href="../../images/primaryKeys.png" width="11px" height="12px" preserveAspectRatio="xMinYMin meet" x="15.5" y="-306.7"/>
-<text text-anchor="start" x="30.5" y="-296.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">id</text>
-<polygon fill="none" stroke="#000000" points="144.5,-289.7 144.5,-311.7 241.5,-311.7 241.5,-289.7 144.5,-289.7"/>
-<text text-anchor="start" x="147.5" y="-297.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">bigserial[19]</text>
-<polygon fill="none" stroke="#000000" points="10.5,-267.7 10.5,-289.7 144.5,-289.7 144.5,-267.7 10.5,-267.7"/>
-<text text-anchor="start" x="30.5" y="-274.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">timestamp</text>
-<polygon fill="none" stroke="#000000" points="144.5,-267.7 144.5,-289.7 241.5,-289.7 241.5,-267.7 144.5,-267.7"/>
-<text text-anchor="start" x="147.5" y="-275.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">timestamp[29,6]</text>
-<polygon fill="none" stroke="#000000" points="10.5,-245.7 10.5,-267.7 144.5,-267.7 144.5,-245.7 10.5,-245.7"/>
-<text text-anchor="start" x="30.5" y="-252.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">source</text>
-<polygon fill="none" stroke="#000000" points="144.5,-245.7 144.5,-267.7 241.5,-267.7 241.5,-245.7 144.5,-245.7"/>
-<text text-anchor="start" x="147.5" y="-253.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">varchar[6]</text>
-<polygon fill="none" stroke="#000000" points="10.5,-223.7 10.5,-245.7 144.5,-245.7 144.5,-223.7 10.5,-223.7"/>
-<text text-anchor="start" x="30.5" y="-230.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">affected_entities</text>
-<polygon fill="none" stroke="#000000" points="144.5,-223.7 144.5,-245.7 241.5,-245.7 241.5,-223.7 144.5,-223.7"/>
-<text text-anchor="start" x="147.4468" y="-231.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">_text[2147483647]</text>
-<polygon fill="none" stroke="#000000" points="10.5,-201.7 10.5,-223.7 144.5,-223.7 144.5,-201.7 10.5,-201.7"/>
-<text text-anchor="start" x="30.5" y="-208.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">username</text>
-<polygon fill="none" stroke="#000000" points="144.5,-201.7 144.5,-223.7 241.5,-223.7 241.5,-201.7 144.5,-201.7"/>
-<text text-anchor="start" x="147.5" y="-209.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">varchar[64]</text>
-<polygon fill="none" stroke="#000000" points="10.5,-179.7 10.5,-201.7 144.5,-201.7 144.5,-179.7 10.5,-179.7"/>
-<text text-anchor="start" x="30.5" y="-186.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">caseload_id</text>
-<polygon fill="none" stroke="#000000" points="144.5,-179.7 144.5,-201.7 241.5,-201.7 241.5,-179.7 144.5,-179.7"/>
-<text text-anchor="start" x="147.5" y="-187.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">varchar[10]</text>
-<polygon fill="none" stroke="#000000" points="10.5,-157.7 10.5,-179.7 144.5,-179.7 144.5,-157.7 10.5,-157.7"/>
-<text text-anchor="start" x="30.5" y="-164.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">reason</text>
-<polygon fill="none" stroke="#000000" points="144.5,-157.7 144.5,-179.7 241.5,-179.7 241.5,-157.7 144.5,-157.7"/>
-<text text-anchor="start" x="147.5" y="-165.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">text[2147483647]</text>
-<polygon fill="#ffffff" stroke="transparent" points="10.5,-138.7 10.5,-157.7 81.5,-157.7 81.5,-138.7 10.5,-138.7"/>
-<polygon fill="none" stroke="#000000" points="10.5,-138.7 10.5,-157.7 81.5,-157.7 81.5,-138.7 10.5,-138.7"/>
-<text text-anchor="start" x="13.5" y="-144.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">&lt; 0</text>
-<polygon fill="#ffffff" stroke="transparent" points="81.5,-138.7 81.5,-157.7 144.5,-157.7 144.5,-138.7 81.5,-138.7"/>
-<polygon fill="none" stroke="#000000" points="81.5,-138.7 81.5,-157.7 144.5,-157.7 144.5,-138.7 81.5,-138.7"/>
-<text text-anchor="start" x="135.3862" y="-144.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
-<polygon fill="#ffffff" stroke="transparent" points="144.5,-138.7 144.5,-157.7 241.5,-157.7 241.5,-138.7 144.5,-138.7"/>
-<polygon fill="none" stroke="#000000" points="144.5,-138.7 144.5,-157.7 241.5,-157.7 241.5,-138.7 144.5,-138.7"/>
-<text text-anchor="start" x="222.9053" y="-144.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">3 &gt;</text>
-<polygon fill="none" stroke="#000000" stroke-width="2" points="9,-137.7 9,-335.7 242,-335.7 242,-137.7 9,-137.7"/>
+<polygon fill="#ffffff" stroke="transparent" points="8,-73.7 8,-273.7 243,-273.7 243,-73.7 8,-73.7"/>
+<polygon fill="#f5f5f5" stroke="transparent" points="10.5,-248.7 10.5,-271.7 241.5,-271.7 241.5,-248.7 10.5,-248.7"/>
+<polygon fill="none" stroke="#000000" points="10.5,-248.7 10.5,-271.7 241.5,-271.7 241.5,-248.7 10.5,-248.7"/>
+<text text-anchor="start" x="15.5" y="-257.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#000000">audit_revision</text>
+<text text-anchor="start" x="206.5437" y="-256.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">[table]</text>
+<polygon fill="none" stroke="#000000" points="10.5,-226.7 10.5,-248.7 144.5,-248.7 144.5,-226.7 10.5,-226.7"/>
+<image xlink:href="../../images/primaryKeys.png" width="11px" height="12px" preserveAspectRatio="xMinYMin meet" x="15.5" y="-243.7"/>
+<text text-anchor="start" x="30.5" y="-233.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">id</text>
+<polygon fill="none" stroke="#000000" points="144.5,-226.7 144.5,-248.7 241.5,-248.7 241.5,-226.7 144.5,-226.7"/>
+<text text-anchor="start" x="147.5" y="-234.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">bigserial[19]</text>
+<polygon fill="none" stroke="#000000" points="10.5,-204.7 10.5,-226.7 144.5,-226.7 144.5,-204.7 10.5,-204.7"/>
+<text text-anchor="start" x="30.5" y="-211.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">timestamp</text>
+<polygon fill="none" stroke="#000000" points="144.5,-204.7 144.5,-226.7 241.5,-226.7 241.5,-204.7 144.5,-204.7"/>
+<text text-anchor="start" x="147.5" y="-212.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">timestamp[29,6]</text>
+<polygon fill="none" stroke="#000000" points="10.5,-182.7 10.5,-204.7 144.5,-204.7 144.5,-182.7 10.5,-182.7"/>
+<text text-anchor="start" x="30.5" y="-189.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">source</text>
+<polygon fill="none" stroke="#000000" points="144.5,-182.7 144.5,-204.7 241.5,-204.7 241.5,-182.7 144.5,-182.7"/>
+<text text-anchor="start" x="147.5" y="-190.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">varchar[6]</text>
+<polygon fill="none" stroke="#000000" points="10.5,-160.7 10.5,-182.7 144.5,-182.7 144.5,-160.7 10.5,-160.7"/>
+<text text-anchor="start" x="30.5" y="-167.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">affected_entities</text>
+<polygon fill="none" stroke="#000000" points="144.5,-160.7 144.5,-182.7 241.5,-182.7 241.5,-160.7 144.5,-160.7"/>
+<text text-anchor="start" x="147.4468" y="-168.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">_text[2147483647]</text>
+<polygon fill="none" stroke="#000000" points="10.5,-138.7 10.5,-160.7 144.5,-160.7 144.5,-138.7 10.5,-138.7"/>
+<text text-anchor="start" x="30.5" y="-145.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">username</text>
+<polygon fill="none" stroke="#000000" points="144.5,-138.7 144.5,-160.7 241.5,-160.7 241.5,-138.7 144.5,-138.7"/>
+<text text-anchor="start" x="147.5" y="-146.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">varchar[64]</text>
+<polygon fill="none" stroke="#000000" points="10.5,-116.7 10.5,-138.7 144.5,-138.7 144.5,-116.7 10.5,-116.7"/>
+<text text-anchor="start" x="30.5" y="-123.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">caseload_id</text>
+<polygon fill="none" stroke="#000000" points="144.5,-116.7 144.5,-138.7 241.5,-138.7 241.5,-116.7 144.5,-116.7"/>
+<text text-anchor="start" x="147.5" y="-124.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">varchar[10]</text>
+<polygon fill="none" stroke="#000000" points="10.5,-94.7 10.5,-116.7 144.5,-116.7 144.5,-94.7 10.5,-94.7"/>
+<text text-anchor="start" x="30.5" y="-101.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">reason</text>
+<polygon fill="none" stroke="#000000" points="144.5,-94.7 144.5,-116.7 241.5,-116.7 241.5,-94.7 144.5,-94.7"/>
+<text text-anchor="start" x="147.5" y="-102.4" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">text[2147483647]</text>
+<polygon fill="#ffffff" stroke="transparent" points="10.5,-75.7 10.5,-94.7 81.5,-94.7 81.5,-75.7 10.5,-75.7"/>
+<polygon fill="none" stroke="#000000" points="10.5,-75.7 10.5,-94.7 81.5,-94.7 81.5,-75.7 10.5,-75.7"/>
+<text text-anchor="start" x="13.5" y="-81.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">&lt; 0</text>
+<polygon fill="#ffffff" stroke="transparent" points="81.5,-75.7 81.5,-94.7 144.5,-94.7 144.5,-75.7 81.5,-75.7"/>
+<polygon fill="none" stroke="#000000" points="81.5,-75.7 81.5,-94.7 144.5,-94.7 144.5,-75.7 81.5,-75.7"/>
+<text text-anchor="start" x="135.3862" y="-81.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
+<polygon fill="#ffffff" stroke="transparent" points="144.5,-75.7 144.5,-94.7 241.5,-94.7 241.5,-75.7 144.5,-75.7"/>
+<polygon fill="none" stroke="#000000" points="144.5,-75.7 144.5,-94.7 241.5,-94.7 241.5,-75.7 144.5,-75.7"/>
+<text text-anchor="start" x="222.9053" y="-81.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">4 &gt;</text>
+<polygon fill="none" stroke="#000000" stroke-width="2" points="9,-74.7 9,-272.7 242,-272.7 242,-74.7 9,-74.7"/>
 </a>
 </g>
 </g>
 <!-- hmpps_domain_event_audit&#45;&gt;audit_revision -->
 <g id="edge1" class="edge">
 <title>hmpps_domain_event_audit:w&#45;&gt;audit_revision:e</title>
-<path fill="none" stroke="#000000" d="M277.9765,-557.0525C192.0908,-535.0794 352.9065,-300.7 241.5,-300.7"/>
-<polygon fill="#000000" stroke="#000000" points="284.551,-557.7982 292.0942,-562.2771 288.5255,-558.2491 292.5,-558.7 292.5,-558.7 292.5,-558.7 288.5255,-558.2491 292.9058,-555.1229 284.551,-557.7982 284.551,-557.7982"/>
-<ellipse fill="none" stroke="#000000" cx="281.3714" cy="-557.4375" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#000000" d="M278.7323,-553.3963C233.5481,-511.6601 308.2263,-237.7 241.5,-237.7"/>
+<polygon fill="#000000" stroke="#000000" points="285.0348,-555.8241 291.2059,-562.0594 288.7674,-557.2621 292.5,-558.7 292.5,-558.7 292.5,-558.7 288.7674,-557.2621 293.7941,-555.3406 285.0348,-555.8241 285.0348,-555.8241"/>
+<ellipse fill="none" stroke="#000000" cx="282.0487" cy="-554.6738" rx="3.2" ry="3.2"/>
 </g>
 <!-- release -->
 <g id="node3" class="node">
@@ -149,10 +149,10 @@
 <!-- release&#45;&gt;audit_revision -->
 <g id="edge2" class="edge">
 <title>release:w&#45;&gt;audit_revision:e</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M298.002,-300.7C276.4318,-300.7 267.4392,-300.7 241.5,-300.7"/>
-<polygon fill="#000000" stroke="#000000" points="307.7,-296.7 307.7,-304.7 306.1,-304.7 306.1,-296.7 307.7,-296.7"/>
-<polyline fill="none" stroke="#000000" points="308.5,-300.7 304.5,-300.7 "/>
-<ellipse fill="none" stroke="#000000" cx="301.3" cy="-300.7001" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M298.0129,-299.0149C269.9758,-288.9961 278.3828,-237.7 241.5,-237.7"/>
+<polygon fill="#000000" stroke="#000000" points="308.3448,-296.6237 307.0755,-304.5224 305.4958,-304.2686 306.765,-296.3699 308.3448,-296.6237"/>
+<polyline fill="none" stroke="#000000" points="308.5,-300.7 304.5507,-300.0654 "/>
+<ellipse fill="none" stroke="#000000" cx="301.3912" cy="-299.5577" rx="3.2" ry="3.2"/>
 </g>
 <!-- release_audit -->
 <g id="node4" class="node">
@@ -184,7 +184,7 @@
 <text text-anchor="start" x="311.5" y="-62.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">...</text>
 <polygon fill="#ffffff" stroke="transparent" points="308.5,-37.7 308.5,-56.7 403.5,-56.7 403.5,-37.7 308.5,-37.7"/>
 <polygon fill="none" stroke="#000000" points="308.5,-37.7 308.5,-56.7 403.5,-56.7 403.5,-37.7 308.5,-37.7"/>
-<text text-anchor="start" x="311.5" y="-43.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">&lt; 2</text>
+<text text-anchor="start" x="311.5" y="-43.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">&lt; 3</text>
 <polygon fill="#ffffff" stroke="transparent" points="403.5,-37.7 403.5,-56.7 452.5,-56.7 452.5,-37.7 403.5,-37.7"/>
 <polygon fill="none" stroke="#000000" points="403.5,-37.7 403.5,-56.7 452.5,-56.7 452.5,-37.7 403.5,-37.7"/>
 <text text-anchor="start" x="443.3862" y="-43.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
@@ -197,9 +197,16 @@
 <!-- release_audit&#45;&gt;audit_revision -->
 <g id="edge3" class="edge">
 <title>release_audit:w&#45;&gt;audit_revision:e</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M294.2378,-110.7263C231.1475,-131.2461 326.4075,-300.7 241.5,-300.7"/>
-<polygon fill="#000000" stroke="#000000" points="300.5795,-109.8254 309.0064,-112.2642 304.5398,-109.2627 308.5,-108.7 308.5,-108.7 308.5,-108.7 304.5398,-109.2627 307.9936,-105.1358 300.5795,-109.8254 300.5795,-109.8254"/>
-<ellipse fill="none" stroke="#000000" cx="297.4114" cy="-110.2755" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M294.2321,-111.5143C253.8506,-130.3793 300.427,-237.7 241.5,-237.7"/>
+<polygon fill="#000000" stroke="#000000" points="300.6512,-110.2482 309.1967,-112.2319 304.5756,-109.4741 308.5,-108.7 308.5,-108.7 308.5,-108.7 304.5756,-109.4741 307.8033,-105.1681 300.6512,-110.2482 300.6512,-110.2482"/>
+<ellipse fill="none" stroke="#000000" cx="297.5117" cy="-110.8675" rx="3.2" ry="3.2"/>
+</g>
+<!-- release_audit&#45;&gt;audit_revision -->
+<g id="edge4" class="edge">
+<title>release_audit:w&#45;&gt;audit_revision:e</title>
+<path fill="none" stroke="#000000" d="M294.2467,-178.0872C270.6737,-191.1729 276.6264,-237.7 241.5,-237.7"/>
+<polygon fill="#000000" stroke="#000000" points="300.7167,-176.5496 309.3323,-178.2025 304.6084,-175.6248 308.5,-174.7 308.5,-174.7 308.5,-174.7 304.6084,-175.6248 307.6677,-171.1975 300.7167,-176.5496 300.7167,-176.5496"/>
+<ellipse fill="none" stroke="#000000" cx="297.6034" cy="-177.2895" rx="3.2" ry="3.2"/>
 </g>
 </g>
 </svg>
