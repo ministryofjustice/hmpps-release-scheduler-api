@@ -1,0 +1,10 @@
+audit_revision
+person_summary
+release_reason
+release_status
+hmpps_domain_event_audit
+release_audit
+release
+flyway_schema_history
+hmpps_domain_event
+reference_data_domain

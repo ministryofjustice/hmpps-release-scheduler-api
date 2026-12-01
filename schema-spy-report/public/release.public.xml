@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="release" schema="public" type="PostgreSQL - 19.0 (Debian 19.0-2.pgdg13+1)">
+   <sequences>
+      <sequence increment="1" name="audit_revision_id_seq" startValue="1"/>
+   </sequences>
+   <tables>
+      <table name="audit_revision" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('audit_revision_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="rev_id" foreignKey="fk_hmpps_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="hmpps_domain_event_audit"/>
+            <child column="legacy_booking_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="release"/>
+            <child column="legacy_booking_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="release_audit"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="1" name="timestamp" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="source" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="affected_entities" nullable="false" remarks="" size="2147483647" type="_text" typeCode="2003"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="username" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="caseload_id" nullable="true" remarks="" size="10" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="reason" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_audit_revision" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <checkConstraint constraint="((source)::text = ANY ((ARRAY['DPS'::character varying, 'NOMIS'::character varying])::text[]))" name="ch_audit_revision_source"/>
+      </table>
+      <table name="flyway_schema_history" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="installed_rank" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="true" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="200" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="type" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="script" nullable="false" remarks="" size="1000" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="checksum" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="installed_by" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="7" name="installed_on" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="execution_time" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="success" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="installed_rank" sequenceNumberInPK="1"/>
+         <index name="flyway_schema_history_pk" unique="true">
+            <column ascending="true" name="installed_rank"/>
+         </index>
+         <index name="flyway_schema_history_s_idx" unique="false">
+            <column ascending="true" name="success"/>
+         </index>
+      </table>
+      <table name="hmpps_domain_event" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="entity_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="event_type" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="event" nullable="false" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="published" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_hmpps_domain_event" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+      </table>
+      <table name="hmpps_domain_event_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="fk_hmpps_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="entity_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="event_type" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="event" nullable="false" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="published" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <primaryKey column="rev_id" sequenceNumberInPK="2"/>
+         <index name="pk_hmpps_domain_event_audit" unique="true">
+            <column ascending="true" name="id"/>
+            <column ascending="true" name="rev_id"/>
+         </index>
+         <index name="idx_hmpps_domain_event_audit_event_type_entity_id" unique="false">
+            <column ascending="true" name="event_type"/>
+            <column ascending="true" name="entity_id"/>
+         </index>
+      </table>
+      <table name="person_summary" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
+            <child column="person_identifier" foreignKey="pk_release_person" implied="false" onDeleteCascade="false" schema="public" table="release"/>
+            <child column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="release_audit"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="first_name" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="last_name" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="prison_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <primaryKey column="person_identifier" sequenceNumberInPK="1"/>
+         <index name="pk_person_summary" unique="true">
+            <column ascending="true" name="person_identifier"/>
+         </index>
+      </table>
+      <table name="reference_data_domain" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="code" sequenceNumberInPK="1"/>
+         <index name="pk_reference_data_domain" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+      </table>
+      <table name="release" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
+            <parent column="person_identifier" foreignKey="pk_release_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="status_code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="pk_release_status" implied="false" onDeleteCascade="false" schema="public" table="release_status"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="reason_code" nullable="true" remarks="" size="32" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="pk_release_reason" implied="false" onDeleteCascade="false" schema="public" table="release_reason"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="confirmed_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="auto_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="approved_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="grouped_dates" nullable="true" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="10" name="anchor_date_time" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="legacy_booking_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="legacy_sequence_number" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_release" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="idx_release_person_scheduled" unique="false">
+            <column ascending="true" name="person_identifier"/>
+         </index>
+         <index name="uq_release_legacy_booking_and_sequence" unique="true">
+            <column ascending="true" name="legacy_booking_id"/>
+            <column ascending="true" name="legacy_sequence_number"/>
+         </index>
+         <index name="uq_release_legacy_booking_id_without_sequence" unique="true">
+            <column ascending="true" name="legacy_booking_id"/>
+         </index>
+         <checkConstraint constraint="status_code IS NOT NULL" name="release_status_code_not_null1"/>
+      </table>
+      <table name="release_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
+            <parent column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="person_summary"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="status_code" nullable="false" remarks="" size="32" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="reason_code" nullable="true" remarks="" size="32" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="confirmed_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="auto_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="approved_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="grouped_dates" nullable="true" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="12" name="anchor_date_time" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="13" name="legacy_booking_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="14" name="legacy_sequence_number" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <primaryKey column="rev_id" sequenceNumberInPK="2"/>
+         <index name="pk_release_audit" unique="true">
+            <column ascending="true" name="id"/>
+            <column ascending="true" name="rev_id"/>
+         </index>
+         <index name="idx_release_audit_legacy_id_seq" unique="false">
+            <column ascending="true" name="legacy_booking_id"/>
+            <column ascending="true" name="legacy_sequence_number"/>
+         </index>
+         <index name="idx_release_audit_person" unique="false">
+            <column ascending="true" name="person_identifier"/>
+         </index>
+      </table>
+      <table name="release_reason" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <child column="reason_code" foreignKey="pk_release_reason" implied="false" onDeleteCascade="false" schema="public" table="release"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="active" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="code" sequenceNumberInPK="1"/>
+         <index name="pk_release_reason" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+         <index name="uq_release_reason_sequence_number" unique="true">
+            <column ascending="true" name="sequence_number"/>
+         </index>
+      </table>
+      <table name="release_status" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <child column="status_code" foreignKey="pk_release_status" implied="false" onDeleteCascade="false" schema="public" table="release"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="active" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="code" sequenceNumberInPK="1"/>
+         <index name="pk_release_status" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+         <index name="uq_release_status_sequence_number" unique="true">
+            <column ascending="true" name="sequence_number"/>
+         </index>
+      </table>
+   </tables>
+</database>
