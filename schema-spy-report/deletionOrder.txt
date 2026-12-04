@@ -1,0 +1,11 @@
+reference_data_domain
+migration_system_audit
+hmpps_domain_event
+flyway_schema_history
+release
+release_audit
+hmpps_domain_event_audit
+release_status
+release_reason
+person_summary
+audit_revision
