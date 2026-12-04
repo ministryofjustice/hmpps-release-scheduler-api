@@ -33,10 +33,10 @@ fun Release.updateFrom(request: SyncRelease, person: PersonSummary, rdProvider: 
   }
   if (request.releaseDate != null && request.reasonCode != null) {
     if (status.code == ReleaseStatus.Code.VERIFIED.name && !request.verified) {
-      val unverify = UnverifyRelease(request.releaseDate, request.reasonCode, comments)
+      val unverify = UnverifyRelease(request.releaseDate, request.reasonCode, request.comments)
       apply(unverify, rdProvider, true)
     } else {
-      val schedule = ScheduleRelease(request.releaseDate, request.reasonCode, comments)
+      val schedule = ScheduleRelease(request.releaseDate, request.reasonCode, request.comments)
       apply(schedule, rdProvider)
     }
     if (request.verified) {
