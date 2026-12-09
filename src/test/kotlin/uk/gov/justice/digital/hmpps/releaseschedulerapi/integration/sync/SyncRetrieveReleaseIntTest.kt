@@ -1,15 +1,19 @@
 package uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.sync
 
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.HttpStatus
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.access.Roles
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.SchedulerContext
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.SchedulerContext.Companion.SYSTEM_USERNAME
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.set
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.IdGenerator.newUuid
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.DataGenerator.username
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.IntegrationTestBase
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.config.ReleaseOperations
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.config.ReleaseOperationsImpl.Companion.release
-import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.SyncRelease
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.SyncReleaseResponse
 import java.util.UUID
 
 class SyncRetrieveReleaseIntTest(
@@ -43,9 +47,12 @@ class SyncRetrieveReleaseIntTest(
 
   @Test
   fun `200 - can retrieve details of release`() {
+    val username = username()
+    SchedulerContext.get().copy(username = username).set()
     val release = givenRelease(release())
-    val res = retrieveRelease(release.id).successResponse<SyncRelease>()
-    release verifyAgainst res
+    (val resUsername = username, val resRelease = release) = retrieveRelease(release.id).successResponse<SyncReleaseResponse>()
+    release verifyAgainst resRelease
+    assertThat(resUsername).isEqualTo(username)
   }
 
   private fun retrieveRelease(

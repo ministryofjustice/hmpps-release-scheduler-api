@@ -9,6 +9,7 @@ import org.springframework.data.repository.findByIdOrNull
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.referencedata.ReleaseStatus
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.exception.NotFoundException
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.UUID
 
 interface ReleaseRepository :
@@ -36,7 +37,21 @@ interface ReleaseRepository :
     personIdentifier: String,
     legacyIds: Set<Long>,
   ): Set<UUID>
+
+  @Query(
+    """
+      select ar.username as "username", ar.timestamp as "occurredAt"
+      from release_audit ra
+      join audit_revision ar on ra.rev_id = ar.id
+      where ra.id = :id
+      order by rev_id desc limit 1
+    """,
+    nativeQuery = true,
+  )
+  fun latestAuditInfo(id: UUID): AuditInfo?
 }
+
+data class AuditInfo(val username: String, val occurredAt: LocalDateTime)
 
 fun ReleaseRepository.getRelease(id: UUID) = findByIdOrNull(id) ?: throw NotFoundException("Release not found")
 
