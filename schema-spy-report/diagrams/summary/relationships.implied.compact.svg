@@ -182,14 +182,14 @@
 <text text-anchor="start" x="34" y="-82.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">sequence_number</text>
 <polygon fill="none" stroke="#000000" points="14,-56.7 14,-75.7 157,-75.7 157,-56.7 14,-56.7"/>
 <text text-anchor="start" x="17" y="-62.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">...</text>
-<polygon fill="#ffffff" stroke="transparent" points="14,-37.7 14,-56.7 75,-56.7 75,-37.7 14,-37.7"/>
-<polygon fill="none" stroke="#000000" points="14,-37.7 14,-56.7 75,-56.7 75,-37.7 14,-37.7"/>
+<polygon fill="#ffffff" stroke="transparent" points="14,-37.7 14,-56.7 59,-56.7 59,-37.7 14,-37.7"/>
+<polygon fill="none" stroke="#000000" points="14,-37.7 14,-56.7 59,-56.7 59,-37.7 14,-37.7"/>
 <text text-anchor="start" x="17" y="-43.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
-<polygon fill="#ffffff" stroke="transparent" points="75,-37.7 75,-56.7 111,-56.7 111,-37.7 75,-37.7"/>
-<polygon fill="none" stroke="#000000" points="75,-37.7 75,-56.7 111,-56.7 111,-37.7 75,-37.7"/>
-<text text-anchor="start" x="101.8862" y="-43.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
-<polygon fill="#ffffff" stroke="transparent" points="111,-37.7 111,-56.7 157,-56.7 157,-37.7 111,-37.7"/>
-<polygon fill="none" stroke="#000000" points="111,-37.7 111,-56.7 157,-56.7 157,-37.7 111,-37.7"/>
+<polygon fill="#ffffff" stroke="transparent" points="59,-37.7 59,-56.7 119,-56.7 119,-37.7 59,-37.7"/>
+<polygon fill="none" stroke="#000000" points="59,-37.7 59,-56.7 119,-56.7 119,-37.7 59,-37.7"/>
+<text text-anchor="start" x="77.4956" y="-43.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">58 rows</text>
+<polygon fill="#ffffff" stroke="transparent" points="119,-37.7 119,-56.7 157,-56.7 157,-37.7 119,-37.7"/>
+<polygon fill="none" stroke="#000000" points="119,-37.7 119,-56.7 157,-56.7 157,-37.7 119,-37.7"/>
 <text text-anchor="start" x="138.4053" y="-43.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">1 &gt;</text>
 </a>
 </g>
