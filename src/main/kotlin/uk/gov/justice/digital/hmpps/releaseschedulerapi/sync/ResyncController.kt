@@ -10,14 +10,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.access.Roles
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.config.OpenApiTags
-import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.internal.ResyncReleases
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.internal.ReleasesResync
 import java.util.UUID
 
 @Tag(name = OpenApiTags.SYNC)
 @RestController
 @RequestMapping("resync/releases")
 @PreAuthorize("hasRole('${Roles.LEGACY_SYNC}')")
-class ResyncController(private val resync: ResyncReleases) {
+class ResyncController(private val resync: ReleasesResync) {
   @PutMapping("/{personIdentifier}")
   fun resync(
     @PathVariable personIdentifier: String,
@@ -35,4 +35,4 @@ data class ResyncReleasesRequest(val releases: List<ResyncRelease>) {
 data class ResyncRelease(val release: SyncRelease, val created: AtAndBy, val modified: AtAndBy?)
 
 data class ResyncResponse(val releases: List<ReleaseMapping>)
-data class ReleaseMapping(val dpsId: UUID, val legacyBookingId: Long)
+data class ReleaseMapping(val dpsId: UUID, val legacyBookingId: Long, val legacySequenceNumber: Int?)

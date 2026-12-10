@@ -14,3 +14,9 @@ data class SyncReleaseRequest(
   val syncUser: SyncUser,
   val release: SyncRelease,
 )
+
+data class SyncReleaseResponse(
+  val occurredAt: LocalDateTime,
+  val username: String,
+  val release: SyncRelease,
+)
