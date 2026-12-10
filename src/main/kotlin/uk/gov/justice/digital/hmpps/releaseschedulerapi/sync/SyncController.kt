@@ -26,5 +26,5 @@ class SyncController(private val sync: ReleaseSync, private val retrieve: Retrie
   ): ReferenceId = sync.release(personIdentifier, request)
 
   @GetMapping("/{id}")
-  fun getRelease(@PathVariable id: UUID): SyncRelease = retrieve.release(id)
+  fun getRelease(@PathVariable id: UUID): SyncReleaseResponse = retrieve.release(id)
 }
