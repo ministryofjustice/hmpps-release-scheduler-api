@@ -150,6 +150,10 @@ final class Release(
     it.domainEvent(this)?.publication(id)
   }.toSet()
 
+  fun applyPerson(person: PersonSummary) = apply {
+    this.person = person
+  }
+
   fun apply(action: ScheduleAction, rdProvider: RdProvider, statusOverride: Boolean = false) = apply {
     if (action changes this) {
       confirmedReleaseDate = action.confirmedReleaseDate
