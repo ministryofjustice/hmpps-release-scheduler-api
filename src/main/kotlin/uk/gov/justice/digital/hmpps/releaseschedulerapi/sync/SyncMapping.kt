@@ -4,7 +4,7 @@ import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.PersonSummary
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.Release
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.referencedata.RdProvider
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.referencedata.ReleaseStatus
-import uk.gov.justice.digital.hmpps.releaseschedulerapi.exception.ConflictException
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.model.action.CompleteRelease
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.model.action.ScheduleRelease
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.model.action.UnscheduleRelease
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.model.action.UnverifyRelease
@@ -28,9 +28,7 @@ fun Release.forSync() = SyncRelease(
 )
 
 fun Release.updateFrom(request: SyncRelease, person: PersonSummary, rdProvider: RdProvider) = apply {
-  if (status.code == ReleaseStatus.Code.COMPLETED.name) {
-    throw ConflictException("Unable to edit a completed release.")
-  }
+  applyPerson(person)
   if (request.releaseDate != null && request.reasonCode != null) {
     if (status.code == ReleaseStatus.Code.VERIFIED.name && !request.verified) {
       val unverify = UnverifyRelease(request.releaseDate, request.reasonCode, request.comments)
@@ -41,6 +39,9 @@ fun Release.updateFrom(request: SyncRelease, person: PersonSummary, rdProvider: 
     }
     if (request.verified) {
       apply(VerifyRelease, rdProvider)
+    }
+    if (request.releaseDate.isBefore(LocalDate.now())) {
+      apply(CompleteRelease, rdProvider)
     }
   }
   if (status.code != ReleaseStatus.Code.PENDING.name && (request.releaseDate == null || request.reasonCode == null)) {
