@@ -185,7 +185,7 @@
             <column ascending="true" name="person_identifier"/>
          </index>
       </table>
-      <table name="release_reason" numRows="58" remarks="" schema="public" type="TABLE">
+      <table name="release_reason" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
             <child column="reason_code" foreignKey="pk_release_reason" implied="false" onDeleteCascade="false" schema="public" table="release"/>
          </column>
