@@ -55,7 +55,7 @@ fun SyncRelease.asEntity(person: PersonSummary, occurredAt: LocalDateTime, rdPro
   reason = reasonCode?.let { rdProvider.get(it) },
   confirmedReleaseDate = releaseDate,
   comments = comments,
-  anchorDate = occurredAt,
+  anchorDateTime = occurredAt,
   legacyBookingId = legacyBookingId,
   legacySequenceNumber = legacySequenceNumber,
   groupedDates = null,

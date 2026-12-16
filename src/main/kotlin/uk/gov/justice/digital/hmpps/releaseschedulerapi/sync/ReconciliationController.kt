@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.access.Roles
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.config.OpenApiTags
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.internal.RetrieveForSync
+import java.time.LocalDateTime
 
 @Tag(name = OpenApiTags.SYNC)
 @RestController
@@ -20,4 +21,4 @@ class ReconciliationController(private val retrieve: RetrieveForSync) {
 }
 
 data class ReconciliationResponse(val releases: List<ReconciliationRelease>)
-data class ReconciliationRelease(val release: SyncRelease)
+data class ReconciliationRelease(val release: SyncRelease, val anchorDateTime: LocalDateTime)
