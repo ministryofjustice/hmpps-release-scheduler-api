@@ -48,7 +48,7 @@ final class Release(
   confirmedReleaseDate: LocalDate?,
   comments: String?,
   groupedDates: GroupedReleaseDates?,
-  anchorDate: LocalDateTime,
+  anchorDateTime: LocalDateTime,
   legacyBookingId: Long?,
   legacySequenceNumber: Int?,
   id: UUID = newUuid(),
@@ -104,7 +104,7 @@ final class Release(
     private set
 
   @Column(name = "anchor_date_time")
-  var anchorDate: LocalDateTime = anchorDate
+  var anchorDateTime: LocalDateTime = anchorDateTime
     private set
 
   @Column(name = "legacy_booking_id")

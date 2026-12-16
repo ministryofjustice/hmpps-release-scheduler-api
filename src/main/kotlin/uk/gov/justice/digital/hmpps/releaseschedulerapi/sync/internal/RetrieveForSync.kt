@@ -25,7 +25,7 @@ class RetrieveForSync(
   }
 
   fun all(personIdentifier: String): ReconciliationResponse = releaseRepository.findAllByPersonIdentifier(personIdentifier)
-    .map { ReconciliationRelease(it.forSync()) }
+    .map { ReconciliationRelease(it.forSync(), it.anchorDateTime) }
     .let { ReconciliationResponse(it) }
 }
 
