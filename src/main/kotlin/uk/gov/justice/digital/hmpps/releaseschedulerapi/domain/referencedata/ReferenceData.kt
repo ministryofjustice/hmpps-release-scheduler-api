@@ -22,11 +22,7 @@ abstract class ReferenceData(
   @Column(name = "sequence_number")
   val sequenceNumber: Int,
   val active: Boolean,
-) {
-  companion object {
-    val SEQUENCE_NUMBER = ReferenceData::sequenceNumber.name
-  }
-}
+)
 
 @Transactional(readOnly = true)
 @Repository

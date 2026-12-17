@@ -15,6 +15,8 @@ import java.util.UUID
     JsonSubTypes.Type(value = PrisonerUpdated::class, name = PrisonerUpdated.EVENT_TYPE),
     JsonSubTypes.Type(value = PrisonerReceived::class, name = PrisonerReceived.EVENT_TYPE),
     JsonSubTypes.Type(value = BookingMoved::class, name = BookingMoved.EVENT_TYPE),
+    JsonSubTypes.Type(value = SentenceChanged::class, name = SentenceChanged.EVENT_TYPE),
+    JsonSubTypes.Type(value = CalculatedReleaseDatesChanged::class, name = CalculatedReleaseDatesChanged.EVENT_TYPE),
 
     JsonSubTypes.Type(value = RefreshActiveReleases::class, name = RefreshActiveReleases.EVENT_TYPE),
     JsonSubTypes.Type(value = RefreshPrisonReleases::class, name = RefreshPrisonReleases.EVENT_TYPE),

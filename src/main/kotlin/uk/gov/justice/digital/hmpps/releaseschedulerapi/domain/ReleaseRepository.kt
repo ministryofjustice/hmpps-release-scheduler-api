@@ -15,10 +15,6 @@ import java.util.UUID
 interface ReleaseRepository :
   JpaRepository<Release, UUID>,
   JpaSpecificationExecutor<Release> {
-  fun findByPersonIdentifierAndStatusCodeIn(
-    personIdentifier: String,
-    statusCode: List<String> = ReleaseStatus.Code.entries.filter { it != ReleaseStatus.Code.COMPLETED }.map { it.name },
-  ): Release?
 
   fun findAllByPersonIdentifier(personIdentifier: String): List<Release>
 
@@ -49,6 +45,15 @@ interface ReleaseRepository :
     nativeQuery = true,
   )
   fun latestAuditInfo(id: UUID): AuditInfo?
+
+  @Query(
+    """
+    select r from Release r
+    where r.person.identifier = :personIdentifier
+    and r.status.code <> 'COMPLETED'
+  """,
+  )
+  fun findActiveRelease(personIdentifier: String): Release?
 }
 
 data class AuditInfo(val username: String, val occurredAt: LocalDateTime)

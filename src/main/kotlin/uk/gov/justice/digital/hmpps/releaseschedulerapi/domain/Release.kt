@@ -192,18 +192,10 @@ final class Release(
     }
   }
 
-  // for testing in dev until crd endpoints are available
-  fun updateReleaseDates(groupedDates: GroupedReleaseDates, rdProvider: RdProvider) = apply {
-    val auto = groupedDates.autoDates.maxOfOrNull { it.date }
-    val approved = groupedDates.approvedDates.maxOfOrNull { it.date }
-    if (auto changes autoReleaseDate) {
-      autoReleaseDate = auto
-      status = if (currentlyScheduled()) rdProvider.get(ReleaseStatus.Code.UNVERIFIED.name) else status
-    }
-    if (approved changes approvedReleaseDate) {
-      approvedReleaseDate = approved
-      status = if (currentlyScheduled()) rdProvider.get(ReleaseStatus.Code.UNVERIFIED.name) else status
-    }
+  fun setReleaseDates(groupedDates: GroupedReleaseDates) = apply {
+    this.groupedDates = groupedDates
+    autoReleaseDate = groupedDates.autoDates.maxOfOrNull { it.date }
+    approvedReleaseDate = groupedDates.approvedDates.maxOfOrNull { it.date }
   }
 
   fun overrideAutoReleaseDate(date: LocalDate?) = apply {
@@ -214,12 +206,9 @@ final class Release(
     approvedReleaseDate = date
   }
 
-  private fun currentlyScheduled(): Boolean = confirmedReleaseDate?.isAfter(LocalDate.now()) == true
-
-  private infix fun LocalDate?.changes(other: LocalDate?): Boolean {
-    if (this == other) return false
-    if (this == null || other == null) return true
-    return isEqual(other)
+  fun applyLegacyIds(legacyBookingId: Long?, legacySequenceNumber: Int?) = apply {
+    this.legacyBookingId = legacyBookingId
+    this.legacySequenceNumber = legacySequenceNumber
   }
 
   companion object {

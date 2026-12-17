@@ -34,6 +34,7 @@ import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.config.TestC
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.container.LocalStackContainer
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.container.LocalStackContainer.setMiniStackProperties
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.container.PostgresContainer
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.wiremock.CalculateReleaseDatesExtension
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.wiremock.HmppsAuthApiExtension
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.wiremock.ManageUsersExtension
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.wiremock.PrisonerRegisterExtension
@@ -43,6 +44,9 @@ import uk.gov.justice.hmpps.sqs.HmppsQueueService
 import uk.gov.justice.hmpps.sqs.MissingTopicException
 import uk.gov.justice.hmpps.sqs.publish
 import uk.gov.justice.hmpps.test.kotlin.auth.JwtAuthorisationHelper
+import java.time.Duration
+import java.time.Instant.now
+import java.util.concurrent.TimeUnit
 
 @Import(TestConfig::class)
 @ExtendWith(
@@ -50,6 +54,7 @@ import uk.gov.justice.hmpps.test.kotlin.auth.JwtAuthorisationHelper
   ManageUsersExtension::class,
   PrisonerSearchExtension::class,
   PrisonerRegisterExtension::class,
+  CalculateReleaseDatesExtension::class,
 )
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
@@ -75,8 +80,8 @@ abstract class IntegrationTestBase {
   protected lateinit var hmppsQueueService: HmppsQueueService
 
   protected val domainEventsTopic by lazy {
-    hmppsQueueService.findByTopicId("hmppseventtesttopic")
-      ?: throw MissingTopicException("hmppseventtesttopic not found")
+    hmppsQueueService.findByTopicId("hmppseventtopic")
+      ?: throw MissingTopicException("hmppseventtopic not found")
   }
 
   protected fun sendDomainEvent(event: DomainEvent<*>) {
@@ -152,6 +157,22 @@ abstract class IntegrationTestBase {
       }
       assertThat(domainEventsPersisted.map { de -> de.event.publication(de.entityId) { !de.published } })
         .containsExactlyInAnyOrderElementsOf(events)
+    }
+  }
+
+  protected fun waitUntil(
+    pollingInterval: Duration = Duration.ofMillis(100),
+    maxInterval: Duration = Duration.ofSeconds(1),
+    predicate: () -> Boolean,
+  ) {
+    val end = now().plus(maxInterval)
+    var result: Boolean
+    do {
+      TimeUnit.MILLISECONDS.sleep(pollingInterval.toMillis())
+      result = predicate()
+    } while (!result && now().isBefore(end))
+    if (!result) {
+      throw IllegalStateException("Predicate not met before timeout")
     }
   }
 

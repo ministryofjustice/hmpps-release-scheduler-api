@@ -26,6 +26,7 @@ typealias ReleaseProvider = (PersonProvider, RdProvider) -> Release
 interface ReleaseOperations {
   fun findRelease(uuid: UUID): Release?
   fun givenRelease(rp: ReleaseProvider): Release
+  fun findActiveReleaseFor(personIdentifier: String): Release?
 }
 
 class ReleaseOperationsImpl(
@@ -47,6 +48,8 @@ class ReleaseOperationsImpl(
       ),
     )
   }
+
+  override fun findActiveReleaseFor(personIdentifier: String) = releaseRepository.findActiveRelease(personIdentifier)
 
   companion object {
     fun autoDate(

@@ -1,5 +1,6 @@
 package uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.internal
 
+import com.microsoft.applicationinsights.TelemetryClient
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
 import org.springframework.transaction.support.TransactionTemplate
@@ -22,6 +23,7 @@ class ReleaseSync(
   private val personSummaryService: PersonSummaryService,
   private val rdRepository: ReferenceDataRepository,
   private val releaseRepository: ReleaseRepository,
+  private val telemetryClient: TelemetryClient,
 ) {
   fun release(personIdentifier: String, request: SyncReleaseRequest): ReferenceId = with(request) {
     SchedulerContext.get().copy(
@@ -31,21 +33,37 @@ class ReleaseSync(
     ).set()
 
     val person = personSummaryService.getWithSave(personIdentifier)
-    val saved = transactionTemplate.execute {
+    val (saved, canUpdate) = transactionTemplate.execute {
       val rdProvider = rdRepository.rdProvider()
       val existing: Release? = (
         release.dpsId?.let { releaseRepository.findByIdOrNull(it) }
           ?: release.legacyBookingId?.let {
             releaseRepository.findByLegacyBookingIdAndLegacySequenceNumber(it, release.legacySequenceNumber)
           }
-        )
-      existing?.also {
-        if (it.status.code == ReleaseStatus.Code.COMPLETED.name) {
-          throw ConflictException("Unable to edit a completed release.")
-        }
+        ) ?: releaseRepository.findActiveRelease(personIdentifier)?.takeIf {
+        it.legacyBookingId == null && it.legacySequenceNumber == null && release.legacySequenceNumber == null
       }
-      existing?.updateFrom(release, person, rdProvider)
-        ?: releaseRepository.save(release.asEntity(person, occurredAt, rdProvider))
+      val canUpdate = existing?.status?.code != ReleaseStatus.Code.COMPLETED.name
+      val saved = if (canUpdate) {
+        existing?.updateFrom(release, person, rdProvider)
+          ?: releaseRepository.save(release.asEntity(person, occurredAt, rdProvider))
+      } else {
+        telemetryClient.trackEvent(
+          "UpdateToCompletedRelease",
+          mapOf(
+            "personIdentifier" to personIdentifier,
+            "releaseId" to existing.id.toString(),
+            "bookingId" to release.legacyBookingId?.toString(),
+            "sequenceNo" to release.legacySequenceNumber?.toString(),
+          ),
+          mapOf(),
+        )
+        existing.applyLegacyIds(release.legacyBookingId, release.legacySequenceNumber)
+      }
+      saved to canUpdate
+    }
+    if (!canUpdate) {
+      throw ConflictException("Unable to edit a completed release.")
     }
     ReferenceId(saved.id)
   }

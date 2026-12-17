@@ -8,7 +8,6 @@ import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.PersonSummaryRepo
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.exception.NotFoundException
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.prisonersearch.Prisoner
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.prisonersearch.PrisonerSearchClient
-import java.lang.classfile.Attributes.code
 
 @Service
 class PersonSummaryService(
@@ -18,24 +17,15 @@ class PersonSummaryService(
 ) {
   fun findPersonSummary(personIdentifier: String): PersonSummary? = personSummaryRepository.findByIdOrNull(personIdentifier)
 
-  fun getWithSave(personIdentifier: String, code: ((Prisoner, PersonSummary) -> Unit)? = null): PersonSummary = findPersonSummary(personIdentifier)
-    ?: prisonerSearch.getPrisoner(personIdentifier)?.let { prisoner ->
-      transactionTemplate.execute {
-        val person = personSummaryRepository.save(prisoner.summary())
-        code?.invoke(prisoner, person)
-        person
-      }
-    } ?: throw NotFoundException("Prisoner not found")
+  fun getWithSave(personIdentifier: String): PersonSummary = findPersonSummary(personIdentifier)
+    ?: prisonerSearch.getPrisoner(personIdentifier)?.let { prisoner -> personSummaryRepository.save(prisoner.summary()) }
+    ?: throw NotFoundException("Prisoner not found")
 
-  fun updateExistingDetails(prisonNumber: String, code: (Prisoner, PersonSummary) -> Unit) {
-    personSummaryRepository.findByIdOrNull(prisonNumber)?.also {
-      val prisoner = requireNotNull(prisonerSearch.getPrisoner(prisonNumber)) { "Prisoner number invalid" }
-      it.update(
-        prisoner.firstName,
-        prisoner.lastName,
-        prisoner.responsiblePrison(),
-      )
-      code(prisoner, it)
+  fun updateExistingDetails(prisonNumber: String): PersonSummary? {
+    val prisoner = requireNotNull(prisonerSearch.getPrisoner(prisonNumber)) { "Prisoner number invalid" }
+    return transactionTemplate.execute {
+      personSummaryRepository.findByIdOrNull(prisonNumber)
+        ?.update(prisoner.firstName, prisoner.lastName, prisoner.responsiblePrison())
     }
   }
 

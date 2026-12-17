@@ -7,7 +7,7 @@ import org.springframework.web.reactive.function.client.bodyToMono
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.retryOnTransientException
 
 @Service
-class ReleaseDateClient(@Qualifier("crdWebClient") private val webClient: WebClient) {
+class ReleaseDatesClient(@Qualifier("crdWebClient") private val webClient: WebClient) {
   fun getReleaseDates(personIdentifier: String): CalculatedReleaseDates = webClient
     .get()
     .uri(GET_PERSON_RELEASE_DATES, personIdentifier)
@@ -17,6 +17,6 @@ class ReleaseDateClient(@Qualifier("crdWebClient") private val webClient: WebCli
     .block()!!
 
   companion object {
-    const val GET_PERSON_RELEASE_DATES = "person/{personIdentifier}/release-dates"
+    const val GET_PERSON_RELEASE_DATES = "/person/{personIdentifier}/release-dates"
   }
 }
