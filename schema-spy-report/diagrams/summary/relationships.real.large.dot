@@ -129,7 +129,7 @@ digraph "largeRelationshipsDiagram" {
     tooltip="release_status"
   ];
   "hmpps_domain_event_audit":"rev_id":w -> "audit_revision":"id":e [arrowhead=none dir=back arrowtail=crowodot];
-  "release":"person_identifier":w -> "person_summary":"person_identifier":e [arrowhead=none dir=back arrowtail=teeodot];
+  "release":"person_identifier":w -> "person_summary":"person_identifier":e [arrowhead=none dir=back arrowtail=crowodot];
   "release":"reason_code":w -> "release_reason":"code":e [arrowhead=none dir=back arrowtail=crowodot];
   "release":"status_code":w -> "release_status":"code":e [arrowhead=none dir=back arrowtail=crowodot];
   "release_audit":"rev_id":w -> "audit_revision":"id":e [arrowhead=none dir=back arrowtail=crowodot];

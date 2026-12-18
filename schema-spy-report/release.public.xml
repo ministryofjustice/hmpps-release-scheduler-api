@@ -145,7 +145,7 @@
          <index name="uq_release_legacy_booking_id_without_sequence" unique="true">
             <column ascending="true" name="legacy_booking_id"/>
          </index>
-         <index name="uq_release_person_scheduled" unique="true">
+         <index name="uq_release_person_scheduled" unique="false">
             <column ascending="true" name="person_identifier"/>
          </index>
          <checkConstraint constraint="status_code IS NOT NULL" name="release_status_code_not_null1"/>
