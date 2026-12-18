@@ -89,6 +89,7 @@ class ReleaseOperationsImpl(
         anchorDateTime,
         legacyBookingId,
         legacySequenceNumber,
+        statusCode == ReleaseStatus.Code.VERIFIED,
       )
     }
   }

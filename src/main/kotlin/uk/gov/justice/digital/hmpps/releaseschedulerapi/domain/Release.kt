@@ -51,6 +51,7 @@ final class Release(
   anchorDateTime: LocalDateTime,
   legacyBookingId: Long?,
   legacySequenceNumber: Int?,
+  verified: Boolean,
   id: UUID = newUuid(),
 ) : Identifiable,
   DomainEventProducer {
@@ -115,6 +116,10 @@ final class Release(
   var legacySequenceNumber: Int? = legacySequenceNumber
     private set
 
+  @Column(name = "verified", nullable = false)
+  var verified: Boolean = verified
+    private set
+
   @Transient
   private var appliedActions: List<ReleaseAction> = listOf()
 
@@ -161,10 +166,12 @@ final class Release(
       comments = if (action changes comments) action.comments else comments
       appliedActions += action as ReleaseAction
       status = rdProvider.get(ReleaseStatus.Code.UNVERIFIED.name)
+      verified = false
     }
     if (statusOverride) {
       appliedActions += action as ReleaseAction
       status = rdProvider.get(ReleaseStatus.Code.UNVERIFIED.name)
+      verified = false
     }
   }
 
@@ -174,6 +181,7 @@ final class Release(
       reason = null
       comments = null
       status = rdProvider.get(ReleaseStatus.Code.PENDING.name)
+      verified = false
       appliedActions += action
     }
   }
@@ -181,6 +189,7 @@ final class Release(
   fun apply(action: VerifyRelease, rdProvider: RdProvider) = apply {
     if (action changes this) {
       status = rdProvider.get(ReleaseStatus.Code.VERIFIED.name)
+      verified = true
       appliedActions += action
     }
   }

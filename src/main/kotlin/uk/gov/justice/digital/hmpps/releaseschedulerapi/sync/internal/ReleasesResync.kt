@@ -42,7 +42,9 @@ class ReleasesResync(
       existing.firstOrNull { (it.legacyBookingId == legacyId && it.legacySequenceNumber == legacySequenceNumber) || it.id == id }
     }
 
-    val mappings: List<ReleaseMapping> = request.releases.map { it.resync(person, releaseProvider, rdProvider, migrationAuditProvider) }
+    val mappings: List<ReleaseMapping> = request.releases
+      .sortedByDescending { it.created.at }
+      .mapIndexed { index, release -> release.resync(person, releaseProvider, rdProvider, migrationAuditProvider, index == 0) }
 
     val toKeep = if (existing.isEmpty()) emptyList() else removeNotInResync(mappings, existing)
     if (request.releases.isEmpty() && toKeep.isEmpty()) {
@@ -62,10 +64,11 @@ class ReleasesResync(
     releaseProvider: (UUID?, Long, Int?) -> Release?,
     rdProvider: RdProvider,
     maProvider: MigrationAuditProvider,
+    mostRecentRelease: Boolean,
   ): ReleaseMapping {
     val release = releaseProvider(release.dpsId, requireNotNull(release.legacyBookingId), release.legacySequenceNumber)
-      ?.updateFrom(release, person, rdProvider)
-      ?: releaseRepository.save(release.asEntity(person, created.at, rdProvider))
+      ?.updateFrom(release, person, rdProvider, mostRecentRelease)
+      ?: releaseRepository.save(release.asEntity(person, created.at, rdProvider, mostRecentRelease))
     mergeMigrationAudit(release.id, created, modified, maProvider)
     return ReleaseMapping(release.id, requireNotNull(release.legacyBookingId), release.legacySequenceNumber)
   }
