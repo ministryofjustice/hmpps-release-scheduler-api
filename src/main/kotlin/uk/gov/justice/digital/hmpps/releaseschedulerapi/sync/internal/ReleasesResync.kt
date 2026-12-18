@@ -11,6 +11,7 @@ import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.Release
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.ReleaseRepository
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.referencedata.RdProvider
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.referencedata.ReferenceDataRepository
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.referencedata.ReleaseStatus
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PersonSummaryService
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.AtAndBy
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.ReleaseMapping
@@ -42,9 +43,15 @@ class ReleasesResync(
       existing.firstOrNull { (it.legacyBookingId == legacyId && it.legacySequenceNumber == legacySequenceNumber) || it.id == id }
     }
 
+    val activeDpsSchedule = {
+      existing.firstOrNull {
+        it.legacySequenceNumber == null && it.legacyBookingId == null && it.status.code != ReleaseStatus.Code.COMPLETED.name
+      }
+    }
+
     val mappings: List<ReleaseMapping> = request.releases
       .sortedByDescending { it.created.at }
-      .mapIndexed { index, release -> release.resync(person, releaseProvider, rdProvider, migrationAuditProvider, index == 0) }
+      .mapIndexed { index, release -> release.resync(person, releaseProvider, activeDpsSchedule, rdProvider, migrationAuditProvider, index == 0) }
 
     val toKeep = if (existing.isEmpty()) emptyList() else removeNotInResync(mappings, existing)
     if (request.releases.isEmpty() && toKeep.isEmpty()) {
@@ -62,11 +69,13 @@ class ReleasesResync(
   private fun ResyncRelease.resync(
     person: PersonSummary,
     releaseProvider: (UUID?, Long, Int?) -> Release?,
+    activeDpsSchedule: () -> Release?,
     rdProvider: RdProvider,
     maProvider: MigrationAuditProvider,
     mostRecentRelease: Boolean,
   ): ReleaseMapping {
-    val release = releaseProvider(release.dpsId, requireNotNull(release.legacyBookingId), release.legacySequenceNumber)
+    val foundById = releaseProvider(release.dpsId, requireNotNull(release.legacyBookingId), release.legacySequenceNumber)
+    val release = (foundById ?: if (mostRecentRelease && release.legacySequenceNumber == null) activeDpsSchedule() else null)
       ?.updateFrom(release, person, rdProvider, mostRecentRelease)
       ?: releaseRepository.save(release.asEntity(person, created.at, rdProvider, mostRecentRelease))
     mergeMigrationAudit(release.id, created, modified, maProvider)
