@@ -17,7 +17,7 @@ integration:
   prisoner-search:
     url: "http://localhost:9000"
   calculate-release-dates:
-    url: "https://localhost:8070"
+    url: "http://localhost:8070"
 
 spring:
   jpa:

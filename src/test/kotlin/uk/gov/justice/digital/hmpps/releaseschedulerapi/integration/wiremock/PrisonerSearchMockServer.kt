@@ -52,12 +52,6 @@ class PrisonerSearchServer : WireMockServer(mockServerConfig(9000)) {
       status,
       prisonCode,
       prisonCode,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
     )
   }
 }

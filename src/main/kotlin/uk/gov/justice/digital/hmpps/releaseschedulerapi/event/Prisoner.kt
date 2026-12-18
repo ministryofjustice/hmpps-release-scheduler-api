@@ -7,7 +7,10 @@ data class PrisonerUpdatedInformation(
   val categoriesChanged: Set<String>,
 ) : AdditionalInformation {
   companion object {
-    val CATEGORIES_OF_INTEREST = setOf("PERSONAL_DETAILS", "LOCATION", "STATUS", "SENTENCE")
+    const val PERSONAL_DETAILS = "PERSONAL_DETAILS"
+    const val LOCATION = "LOCATION"
+    const val STATUS = "STATUS"
+    val CATEGORIES_OF_INTEREST = setOf(PERSONAL_DETAILS, LOCATION, STATUS)
   }
 }
 
@@ -60,8 +63,22 @@ data class PrisonerReceived(
   override val detailUrl: String? = null
 
   companion object {
-    const val EVENT_TYPE: String = "prison-offender-search.prisoner.received"
+    const val EVENT_TYPE: String = "prisoner-offender-search.prisoner.received"
     const val DESCRIPTION: String = "A prisoner has been received into prison"
+  }
+}
+
+data class PrisonerReleased(
+  override val additionalInformation: PrisonerReceivedInformation,
+  override val personReference: PersonReference,
+) : DomainEvent<PrisonerReceivedInformation> {
+  override val eventType: String = EVENT_TYPE
+  override val description: String = DESCRIPTION
+  override val detailUrl: String? = null
+
+  companion object {
+    const val EVENT_TYPE: String = "prisoner-offender-search.prisoner.released"
+    const val DESCRIPTION: String = "A prisoner has been released from prison"
   }
 }
 
@@ -84,5 +101,41 @@ data class BookingMoved(
   companion object {
     const val EVENT_TYPE: String = "prison-offender-events.prisoner.booking.moved"
     const val DESCRIPTION: String = "A NOMIS booking has moved between prisoners"
+  }
+}
+
+data class SentenceChangedInformation(
+  val nomsNumber: String,
+) : AdditionalInformation
+
+data class SentenceChanged(
+  override val additionalInformation: SentenceChangedInformation,
+  override val personReference: PersonReference,
+) : DomainEvent<SentenceChangedInformation> {
+  override val eventType: String = EVENT_TYPE
+  override val description: String = DESCRIPTION
+  override val detailUrl: String? = null
+
+  companion object {
+    const val EVENT_TYPE: String = "prison-offender-events.prisoner.sentence.changed"
+    const val DESCRIPTION: String = "A prisoner's sentence has changed"
+  }
+}
+
+data class ReleaseDatesChangedInformation(
+  val prisonerId: String,
+) : AdditionalInformation
+
+data class CalculatedReleaseDatesChanged(
+  override val additionalInformation: ReleaseDatesChangedInformation,
+  override val personReference: PersonReference,
+) : DomainEvent<ReleaseDatesChangedInformation> {
+  override val eventType: String = EVENT_TYPE
+  override val description: String = DESCRIPTION
+  override val detailUrl: String? = null
+
+  companion object {
+    const val EVENT_TYPE: String = "calculate-release-dates.prisoner.changed"
+    const val DESCRIPTION: String = "Prisoners release dates have been re-calculated"
   }
 }
