@@ -21,7 +21,7 @@ data class SyncRelease(
   val dtoMidTermDate: LocalDate?,
 ) : SyncRequest {
   fun dpsStatusCode() = when (statusCode) {
-    SCHEDULED if (releaseDate == null) -> ReleaseStatus.Code.PENDING
+    SCHEDULED if (releaseDate == null && legacySequenceNumber == null) -> ReleaseStatus.Code.PENDING
     SCHEDULED if (!releaseDate!!.isBefore(LocalDate.now())) -> if (verified) ReleaseStatus.Code.VERIFIED else ReleaseStatus.Code.UNVERIFIED
     else -> ReleaseStatus.Code.COMPLETED
   }
