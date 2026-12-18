@@ -19,7 +19,7 @@ fun Release.forSync() = SyncRelease(
   releaseDate = confirmedReleaseDate,
   reasonCode = reason?.code,
   statusCode = if (confirmedReleaseDate?.isBefore(LocalDate.now()) == true) SyncRelease.EXPIRED else SyncRelease.SCHEDULED,
-  verified = status.code == ReleaseStatus.Code.VERIFIED.name,
+  verified = verified,
   comments = comments,
   approvedReleaseDate = approvedReleaseDate,
   autoReleaseDate = autoReleaseDate,
@@ -27,7 +27,7 @@ fun Release.forSync() = SyncRelease(
   dtoMidTermDate = null,
 )
 
-fun Release.updateFrom(request: SyncRelease, person: PersonSummary, rdProvider: RdProvider) = apply {
+fun Release.updateFrom(request: SyncRelease, person: PersonSummary, rdProvider: RdProvider, mostRecentRelease: Boolean) = apply {
   applyPerson(person)
   applyLegacyIds(legacyBookingId, legacySequenceNumber)
   if (request.releaseDate != null && request.reasonCode != null) {
@@ -41,18 +41,21 @@ fun Release.updateFrom(request: SyncRelease, person: PersonSummary, rdProvider: 
     if (request.verified) {
       apply(VerifyRelease, rdProvider)
     }
-    if (request.releaseDate.isBefore(LocalDate.now())) {
+    if (!mostRecentRelease || request.releaseDate.isBefore(LocalDate.now())) {
       apply(CompleteRelease, rdProvider)
     }
-  }
-  if (status.code != ReleaseStatus.Code.PENDING.name && (request.releaseDate == null || request.reasonCode == null)) {
-    apply(UnscheduleRelease, rdProvider)
+  } else {
+    if (!mostRecentRelease) {
+      apply(CompleteRelease, rdProvider)
+    } else if (status.code != ReleaseStatus.Code.PENDING.name) {
+      apply(UnscheduleRelease, rdProvider)
+    }
   }
 }
 
-fun SyncRelease.asEntity(person: PersonSummary, occurredAt: LocalDateTime, rdProvider: RdProvider): Release = Release(
+fun SyncRelease.asEntity(person: PersonSummary, occurredAt: LocalDateTime, rdProvider: RdProvider, mostRecentRelease: Boolean): Release = Release(
   personSummary = person,
-  status = rdProvider.get(dpsStatusCode().name),
+  status = rdProvider.get(if (mostRecentRelease) dpsStatusCode().name else ReleaseStatus.Code.COMPLETED.name),
   reason = reasonCode?.let { rdProvider.get(it) },
   confirmedReleaseDate = releaseDate,
   comments = comments,
@@ -60,4 +63,5 @@ fun SyncRelease.asEntity(person: PersonSummary, occurredAt: LocalDateTime, rdPro
   legacyBookingId = legacyBookingId,
   legacySequenceNumber = legacySequenceNumber,
   groupedDates = null,
+  verified = verified,
 ).overrideApprovedReleaseDate(approvedReleaseDate).overrideAutoReleaseDate(autoReleaseDate)

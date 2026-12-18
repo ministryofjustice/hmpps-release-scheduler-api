@@ -45,8 +45,8 @@ class ReleaseSync(
       }
       val canUpdate = existing?.status?.code != ReleaseStatus.Code.COMPLETED.name
       val saved = if (canUpdate) {
-        existing?.updateFrom(release, person, rdProvider)
-          ?: releaseRepository.save(release.asEntity(person, occurredAt, rdProvider))
+        existing?.updateFrom(release, person, rdProvider, release.legacySequenceNumber == null)
+          ?: releaseRepository.save(release.asEntity(person, occurredAt, rdProvider, release.legacySequenceNumber == null))
       } else {
         telemetryClient.trackEvent(
           "UpdateToCompletedRelease",

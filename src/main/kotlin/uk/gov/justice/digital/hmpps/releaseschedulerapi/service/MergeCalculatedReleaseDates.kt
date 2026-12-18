@@ -36,6 +36,7 @@ class MergeCalculatedReleaseDates(
             LocalDateTime.now(),
             null,
             null,
+            false,
           ),
         )
     }
