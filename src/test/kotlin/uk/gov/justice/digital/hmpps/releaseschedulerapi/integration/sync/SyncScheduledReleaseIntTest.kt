@@ -84,7 +84,7 @@ class SyncScheduledReleaseIntTest(
     val prisonCode = prisonCode()
     val prisoner = prisonerSearch.givenPrisoner(prisoner(prisonCode))
 
-    val request = syncRelease()
+    val request = syncRelease(legacySequenceNumber = null)
     val user = syncUser()
     val res = sendRelease(prisoner.prisonerNumber, request, user).successResponse<ReferenceId>()
 
