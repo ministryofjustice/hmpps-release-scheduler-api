@@ -52,6 +52,8 @@ class SyncRetrieveReleaseIntTest(
     val release = givenRelease(release())
     (val resUsername = username, val resRelease = release) = retrieveRelease(release.id).successResponse<SyncReleaseResponse>()
     release verifyAgainst resRelease
+    assertThat(release.autoReleaseDate).isEqualTo(resRelease.autoReleaseDate)
+    assertThat(release.approvedReleaseDate).isEqualTo(resRelease.approvedReleaseDate)
     assertThat(resUsername).isEqualTo(username)
   }
 

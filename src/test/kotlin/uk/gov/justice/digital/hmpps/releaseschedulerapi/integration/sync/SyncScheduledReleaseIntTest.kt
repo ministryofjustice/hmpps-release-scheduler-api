@@ -91,6 +91,8 @@ class SyncScheduledReleaseIntTest(
     val saved = requireNotNull(findRelease(res.dpsId))
     assertThat(saved.status.code).isEqualTo(ReleaseStatus.Code.PENDING.name)
     saved verifyAgainst request
+    assertThat(saved.autoReleaseDate).isEqualTo(request.autoReleaseDate)
+    assertThat(saved.approvedReleaseDate).isEqualTo(request.approvedReleaseDate)
 
     verifyAudit(
       saved,
@@ -118,6 +120,8 @@ class SyncScheduledReleaseIntTest(
     val saved = requireNotNull(findRelease(res.dpsId))
     assertThat(saved.status.code).isEqualTo(ReleaseStatus.Code.UNVERIFIED.name)
     saved verifyAgainst request
+    assertThat(saved.autoReleaseDate).isEqualTo(request.autoReleaseDate)
+    assertThat(saved.approvedReleaseDate).isEqualTo(request.approvedReleaseDate)
 
     verifyAudit(
       saved,
@@ -145,6 +149,8 @@ class SyncScheduledReleaseIntTest(
     val saved = requireNotNull(findRelease(res.dpsId))
     assertThat(saved.status.code).isEqualTo(ReleaseStatus.Code.VERIFIED.name)
     saved verifyAgainst request
+    assertThat(saved.autoReleaseDate).isEqualTo(request.autoReleaseDate)
+    assertThat(saved.approvedReleaseDate).isEqualTo(request.approvedReleaseDate)
 
     verifyAudit(
       saved,
@@ -172,6 +178,8 @@ class SyncScheduledReleaseIntTest(
     val saved = requireNotNull(findRelease(res.dpsId))
     assertThat(saved.status.code).isEqualTo(ReleaseStatus.Code.COMPLETED.name)
     saved verifyAgainst request
+    assertThat(saved.autoReleaseDate).isEqualTo(request.autoReleaseDate)
+    assertThat(saved.approvedReleaseDate).isEqualTo(request.approvedReleaseDate)
 
     verifyAudit(
       saved,

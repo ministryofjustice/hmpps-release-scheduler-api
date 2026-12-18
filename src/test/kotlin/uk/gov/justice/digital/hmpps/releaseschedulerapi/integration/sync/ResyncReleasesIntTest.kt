@@ -13,6 +13,9 @@ import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.HmppsDomainEvent
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.Release
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.publication
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.referencedata.ReleaseStatus
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.releasedate.AutoReleaseDate
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.releasedate.AutoReleaseType
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.domain.releasedate.GroupedReleaseDates
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.event.ReleaseMigrated
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.DataGenerator.newId
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.DataGenerator.personIdentifier
@@ -89,6 +92,8 @@ class ResyncReleasesIntTest(
       val saved = requireNotNull(findRelease(r.dpsId))
       val detail = request.releases.first { it.release.legacyBookingId == r.legacyBookingId }
       saved verifyAgainst detail.release
+      assertThat(saved.autoReleaseDate).isEqualTo(detail.release.autoReleaseDate)
+      assertThat(saved.approvedReleaseDate).isEqualTo(detail.release.approvedReleaseDate)
       val msa = requireNotNull(msaRepository.findByIdOrNull(saved.id))
       assertThat(msa.createdBy).isEqualTo(detail.created.by)
       detail.modified?.also { assertThat(msa.modifiedBy).isEqualTo(it.by) }
@@ -174,6 +179,8 @@ class ResyncReleasesIntTest(
       val saved = requireNotNull(findRelease(rl.dpsId))
       val detail = request.releases.first { it.release.legacyBookingId == rl.legacyBookingId }
       saved verifyAgainst detail.release
+      assertThat(saved.autoReleaseDate).isEqualTo(detail.release.autoReleaseDate)
+      assertThat(saved.approvedReleaseDate).isEqualTo(detail.release.approvedReleaseDate)
       val msa = requireNotNull(msaRepository.findByIdOrNull(saved.id))
       assertThat(msa.createdBy).isEqualTo(detail.created.by)
       detail.modified?.also { assertThat(msa.modifiedBy).isEqualTo(it.by) }
@@ -218,6 +225,8 @@ class ResyncReleasesIntTest(
     val saved = requireNotNull(findRelease(res.releases.single().dpsId))
     val detail = request.releases.single()
     saved verifyAgainst detail.release
+    assertThat(saved.autoReleaseDate).isEqualTo(detail.release.autoReleaseDate)
+    assertThat(saved.approvedReleaseDate).isEqualTo(detail.release.approvedReleaseDate)
     val msa = requireNotNull(msaRepository.findByIdOrNull(saved.id))
     assertThat(msa.createdBy).isEqualTo(detail.created.by)
     detail.modified?.also { assertThat(msa.modifiedBy).isEqualTo(it.by) }
@@ -231,6 +240,55 @@ class ResyncReleasesIntTest(
       ),
       SchedulerContext.get().copy(username = SYSTEM_USERNAME, source = DataSource.NOMIS),
     )
+  }
+
+  @Test
+  fun `200 ok can match active dps only release schedule with resync`() {
+    val release = givenRelease(
+      release(
+        groupedDates = GroupedReleaseDates(
+          autoDates = listOf(
+            AutoReleaseDate(
+              AutoReleaseType.CRD,
+              LocalDate.now().plusDays(12),
+            ),
+          ),
+          approvedDates = listOf(),
+        ),
+      ),
+    )
+
+    val request = resyncRequest(
+      listOf(
+        resyncRelease(
+          release = syncRelease(
+            verified = true,
+            releaseDate = LocalDate.now().minusDays(3),
+          ),
+          created = AtAndBy(LocalDateTime.now().minusHours(6), username()),
+          modified = AtAndBy(LocalDateTime.now().minusHours(1), username()),
+        ),
+        resyncRelease(
+          release = syncRelease(
+            releaseDate = LocalDate.now().plusDays(3),
+            reasonCode = "CR",
+            statusCode = SyncRelease.SCHEDULED,
+            legacySequenceNumber = null,
+          ),
+          created = AtAndBy(LocalDateTime.now(), username()),
+        ),
+      ),
+    )
+
+    val res = sendReleases(release.person.identifier, request).successResponse<ResyncResponse>()
+    assertThat(res.releases).hasSize(2)
+
+    val saved = requireNotNull(findRelease(release.id))
+    assertThat(saved.groupedDates).isEqualTo(release.groupedDates)
+    saved verifyAgainst request.releases.last().release
+
+    val new = requireNotNull(findRelease(res.releases.last().dpsId))
+    new verifyAgainst request.releases.first().release
   }
 
   private fun resyncRequest(releases: List<ResyncRelease> = listOf()) = ResyncReleasesRequest(releases)

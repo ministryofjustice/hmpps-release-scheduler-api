@@ -29,7 +29,7 @@ fun Release.forSync() = SyncRelease(
 
 fun Release.updateFrom(request: SyncRelease, person: PersonSummary, rdProvider: RdProvider, mostRecentRelease: Boolean) = apply {
   applyPerson(person)
-  applyLegacyIds(legacyBookingId, legacySequenceNumber)
+  applyLegacyIds(request.legacyBookingId, request.legacySequenceNumber)
   if (request.releaseDate != null && request.reasonCode != null) {
     if (status.code == ReleaseStatus.Code.VERIFIED.name && !request.verified) {
       val unverify = UnverifyRelease(request.releaseDate, request.reasonCode, request.comments)
