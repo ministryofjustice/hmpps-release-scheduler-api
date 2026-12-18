@@ -156,8 +156,8 @@
                                     <td>
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
-                                                <td title="release.person_identifier references person_summary.person_identifier via pk_release_person"><a href='person_summary.html'>person_summary</a><span class='relatedKey'>.person_identifier</span></td>
-                                                <td class="constraint detail">pk_release_person</td>
+                                                <td title="release.person_identifier references person_summary.person_identifier via fk_release_person"><a href='person_summary.html'>person_summary</a><span class='relatedKey'>.person_identifier</span></td>
+                                                <td class="constraint detail">fk_release_person</td>
                                                 <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
                                             </tr>
                                         </table>
@@ -178,8 +178,8 @@
                                     <td>
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
-                                                <td title="release.status_code references release_status.code via pk_release_status"><a href='release_status.html'>release_status</a><span class='relatedKey'>.code</span></td>
-                                                <td class="constraint detail">pk_release_status</td>
+                                                <td title="release.status_code references release_status.code via fk_release_status"><a href='release_status.html'>release_status</a><span class='relatedKey'>.code</span></td>
+                                                <td class="constraint detail">fk_release_status</td>
                                                 <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
                                             </tr>
                                         </table>
@@ -200,8 +200,8 @@
                                     <td>
                                         <table border='0' cellspacing='0' cellpadding='0'>
                                             <tr>
-                                                <td title="release.reason_code references release_reason.code via pk_release_reason"><a href='release_reason.html'>release_reason</a><span class='relatedKey'>.code</span></td>
-                                                <td class="constraint detail">pk_release_reason</td>
+                                                <td title="release.reason_code references release_reason.code via fk_release_reason"><a href='release_reason.html'>release_reason</a><span class='relatedKey'>.code</span></td>
+                                                <td class="constraint detail">fk_release_reason</td>
                                                 <td class="constraint detail"><span title='Restrict delete:&#10;Parent cannot be deleted if children exist'>R</span></td>
                                             </tr>
                                         </table>
@@ -392,12 +392,6 @@
                                     <td>legacy_booking_id</td>
                                 </tr>
                                 <tr>
-                                    <td title='Indexed'>idx_release_person_scheduled</td>
-                                    <td>Performance</td>
-                                    <td><span title='Ascending'>Asc</span></td>
-                                    <td>person_identifier</td>
-                                </tr>
-                                <tr>
                                     <td class='uniqueKey' title='Unique Key'><i class='icon ion-key iconkey'></i> uq_release_legacy_booking_and_sequence</td>
                                     <td>Must be unique</td>
                                     <td><span title='Ascending'>Asc</span>/<span title='Ascending'>Asc</span></td>
@@ -408,6 +402,12 @@
                                     <td>Must be unique</td>
                                     <td><span title='Ascending'>Asc</span></td>
                                     <td>legacy_booking_id</td>
+                                </tr>
+                                <tr>
+                                    <td class='uniqueKey' title='Unique Key'><i class='icon ion-key iconkey'></i> uq_release_person_scheduled</td>
+                                    <td>Must be unique</td>
+                                    <td><span title='Ascending'>Asc</span></td>
+                                    <td>person_identifier</td>
                                 </tr>
                                 </tbody>
                             </table>

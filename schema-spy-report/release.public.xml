@@ -88,7 +88,7 @@
       </table>
       <table name="person_summary" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
-            <child column="person_identifier" foreignKey="pk_release_person" implied="false" onDeleteCascade="false" schema="public" table="release"/>
+            <child column="person_identifier" foreignKey="fk_release_person" implied="false" onDeleteCascade="false" schema="public" table="release"/>
             <child column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="release_audit"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
@@ -112,13 +112,13 @@
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
-            <parent column="person_identifier" foreignKey="pk_release_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
+            <parent column="person_identifier" foreignKey="fk_release_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="status_code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
-            <parent column="code" foreignKey="pk_release_status" implied="false" onDeleteCascade="false" schema="public" table="release_status"/>
+            <parent column="code" foreignKey="fk_release_status" implied="false" onDeleteCascade="false" schema="public" table="release_status"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="reason_code" nullable="true" remarks="" size="32" type="varchar" typeCode="12">
-            <parent column="code" foreignKey="pk_release_reason" implied="false" onDeleteCascade="false" schema="public" table="release_reason"/>
+            <parent column="code" foreignKey="fk_release_reason" implied="false" onDeleteCascade="false" schema="public" table="release_reason"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="confirmed_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="auto_release_date" nullable="true" remarks="" size="13" type="date" typeCode="91"/>
@@ -137,15 +137,15 @@
          <index name="idx_release_legacy_booking_id" unique="false">
             <column ascending="true" name="legacy_booking_id"/>
          </index>
-         <index name="idx_release_person_scheduled" unique="false">
-            <column ascending="true" name="person_identifier"/>
-         </index>
          <index name="uq_release_legacy_booking_and_sequence" unique="true">
             <column ascending="true" name="legacy_booking_id"/>
             <column ascending="true" name="legacy_sequence_number"/>
          </index>
          <index name="uq_release_legacy_booking_id_without_sequence" unique="true">
             <column ascending="true" name="legacy_booking_id"/>
+         </index>
+         <index name="uq_release_person_scheduled" unique="true">
+            <column ascending="true" name="person_identifier"/>
          </index>
          <checkConstraint constraint="status_code IS NOT NULL" name="release_status_code_not_null1"/>
       </table>
@@ -187,7 +187,7 @@
       </table>
       <table name="release_reason" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
-            <child column="reason_code" foreignKey="pk_release_reason" implied="false" onDeleteCascade="false" schema="public" table="release"/>
+            <child column="reason_code" foreignKey="fk_release_reason" implied="false" onDeleteCascade="false" schema="public" table="release"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
@@ -202,7 +202,7 @@
       </table>
       <table name="release_status" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
-            <child column="status_code" foreignKey="pk_release_status" implied="false" onDeleteCascade="false" schema="public" table="release"/>
+            <child column="status_code" foreignKey="fk_release_status" implied="false" onDeleteCascade="false" schema="public" table="release"/>
          </column>
          <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
          <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
