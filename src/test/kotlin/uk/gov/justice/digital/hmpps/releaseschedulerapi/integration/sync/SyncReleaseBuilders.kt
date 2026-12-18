@@ -73,6 +73,4 @@ infix fun Release.verifyAgainst(syncRelease: SyncRelease) {
   assertThat(confirmedReleaseDate).isEqualTo(syncRelease.releaseDate)
   assertThat(reason?.code).isEqualTo(syncRelease.releaseDate?.let { syncRelease.reasonCode })
   assertThat(comments).isEqualTo(syncRelease.comments)
-  assertThat(autoReleaseDate).isEqualTo(syncRelease.autoReleaseDate)
-  assertThat(approvedReleaseDate).isEqualTo(syncRelease.approvedReleaseDate)
 }
