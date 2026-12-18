@@ -19,6 +19,6 @@ class MigrationClient(@Qualifier("nomisMigrationWebClient") private val webClien
   }
 
   companion object {
-    const val MIGRATION_REPAIR_URL = "/migrate/release-scheduler/repair/{personIdentifier}"
+    const val MIGRATION_REPAIR_URL = "/migrate/release-schedule/repair/{personIdentifier}"
   }
 }
