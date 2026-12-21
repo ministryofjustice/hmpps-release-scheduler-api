@@ -1,0 +1,1 @@
+create index if not exists idx_release_person_identifier on release (person_identifier);
