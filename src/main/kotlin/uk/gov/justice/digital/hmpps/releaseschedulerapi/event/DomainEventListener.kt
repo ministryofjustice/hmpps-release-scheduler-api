@@ -9,12 +9,14 @@ import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.SchedulerContext
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.MergeCalculatedReleaseDates
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PersonUpdatedHandler
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PrisonerReceivedHandler
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PrisonerReleasedHandler
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.RefreshReleases
 
 @Component
 class DomainEventListener(
   private val jsonMapper: JsonMapper,
   private val personReceived: PrisonerReceivedHandler,
+  private val personReleased: PrisonerReleasedHandler,
   private val personUpdated: PersonUpdatedHandler,
   private val mergeCalculatedDates: MergeCalculatedReleaseDates,
   private val refreshReleases: RefreshReleases,
@@ -24,6 +26,7 @@ class DomainEventListener(
     try {
       when (val event = jsonMapper.readValue<DomainEvent<*>>(notification.message)) {
         is PrisonerReceived -> personReceived.handle(event)
+        is PrisonerReleased -> personReleased.handle(event)
         is PrisonerUpdated -> personUpdated.handle(event)
         is SentenceChanged, is CalculatedReleaseDatesChanged -> mergeCalculatedDates.executeFor(event.getPersonIdentifier())
         is PrisonerMerged -> { /* TODO: implement merge */ }

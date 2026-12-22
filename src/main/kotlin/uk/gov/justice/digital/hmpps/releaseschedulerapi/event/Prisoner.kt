@@ -44,7 +44,7 @@ data class PrisonerMerged(
   }
 }
 
-data class PrisonerReceivedInformation(
+data class PrisonerMovementInformation(
   val nomsNumber: String,
   val prisonId: String,
   val reason: String,
@@ -55,9 +55,9 @@ data class PrisonerReceivedInformation(
 }
 
 data class PrisonerReceived(
-  override val additionalInformation: PrisonerReceivedInformation,
+  override val additionalInformation: PrisonerMovementInformation,
   override val personReference: PersonReference,
-) : DomainEvent<PrisonerReceivedInformation> {
+) : DomainEvent<PrisonerMovementInformation> {
   override val eventType: String = EVENT_TYPE
   override val description: String = DESCRIPTION
   override val detailUrl: String? = null
@@ -69,9 +69,9 @@ data class PrisonerReceived(
 }
 
 data class PrisonerReleased(
-  override val additionalInformation: PrisonerReceivedInformation,
+  override val additionalInformation: PrisonerMovementInformation,
   override val personReference: PersonReference,
-) : DomainEvent<PrisonerReceivedInformation> {
+) : DomainEvent<PrisonerMovementInformation> {
   override val eventType: String = EVENT_TYPE
   override val description: String = DESCRIPTION
   override val detailUrl: String? = null
