@@ -146,14 +146,14 @@
 <text text-anchor="start" x="34" y="-138.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">sequence_number</text>
 <polygon fill="none" stroke="#000000" points="14,-112.2 14,-131.2 157,-131.2 157,-112.2 14,-112.2"/>
 <text text-anchor="start" x="17" y="-118.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">...</text>
-<polygon fill="#ffffff" stroke="transparent" points="14,-93.2 14,-112.2 59,-112.2 59,-93.2 14,-93.2"/>
-<polygon fill="none" stroke="#000000" points="14,-93.2 14,-112.2 59,-112.2 59,-93.2 14,-93.2"/>
+<polygon fill="#ffffff" stroke="transparent" points="14,-93.2 14,-112.2 75,-112.2 75,-93.2 14,-93.2"/>
+<polygon fill="none" stroke="#000000" points="14,-93.2 14,-112.2 75,-112.2 75,-93.2 14,-93.2"/>
 <text text-anchor="start" x="17" y="-99.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
-<polygon fill="#ffffff" stroke="transparent" points="59,-93.2 59,-112.2 119,-112.2 119,-93.2 59,-93.2"/>
-<polygon fill="none" stroke="#000000" points="59,-93.2 59,-112.2 119,-112.2 119,-93.2 59,-93.2"/>
-<text text-anchor="start" x="77.4956" y="-99.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">58 rows</text>
-<polygon fill="#ffffff" stroke="transparent" points="119,-93.2 119,-112.2 157,-112.2 157,-93.2 119,-93.2"/>
-<polygon fill="none" stroke="#000000" points="119,-93.2 119,-112.2 157,-112.2 157,-93.2 119,-93.2"/>
+<polygon fill="#ffffff" stroke="transparent" points="75,-93.2 75,-112.2 111,-112.2 111,-93.2 75,-93.2"/>
+<polygon fill="none" stroke="#000000" points="75,-93.2 75,-112.2 111,-112.2 111,-93.2 75,-93.2"/>
+<text text-anchor="start" x="101.8862" y="-99.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
+<polygon fill="#ffffff" stroke="transparent" points="111,-93.2 111,-112.2 157,-112.2 157,-93.2 111,-93.2"/>
+<polygon fill="none" stroke="#000000" points="111,-93.2 111,-112.2 157,-112.2 157,-93.2 111,-93.2"/>
 <text text-anchor="start" x="138.4053" y="-99.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">1 &gt;</text>
 </a>
 </g>

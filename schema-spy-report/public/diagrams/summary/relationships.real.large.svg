@@ -180,14 +180,14 @@
 <text text-anchor="start" x="34" y="-743.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">sequence_number</text>
 <polygon fill="none" stroke="#000000" points="14,-714.2 14,-736.2 157,-736.2 157,-714.2 14,-714.2"/>
 <text text-anchor="start" x="34" y="-721.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">active</text>
-<polygon fill="#ffffff" stroke="transparent" points="14,-695.2 14,-714.2 59,-714.2 59,-695.2 14,-695.2"/>
-<polygon fill="none" stroke="#000000" points="14,-695.2 14,-714.2 59,-714.2 59,-695.2 14,-695.2"/>
+<polygon fill="#ffffff" stroke="transparent" points="14,-695.2 14,-714.2 75,-714.2 75,-695.2 14,-695.2"/>
+<polygon fill="none" stroke="#000000" points="14,-695.2 14,-714.2 75,-714.2 75,-695.2 14,-695.2"/>
 <text text-anchor="start" x="17" y="-701.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
-<polygon fill="#ffffff" stroke="transparent" points="59,-695.2 59,-714.2 119,-714.2 119,-695.2 59,-695.2"/>
-<polygon fill="none" stroke="#000000" points="59,-695.2 59,-714.2 119,-714.2 119,-695.2 59,-695.2"/>
-<text text-anchor="start" x="77.4956" y="-701.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">58 rows</text>
-<polygon fill="#ffffff" stroke="transparent" points="119,-695.2 119,-714.2 157,-714.2 157,-695.2 119,-695.2"/>
-<polygon fill="none" stroke="#000000" points="119,-695.2 119,-714.2 157,-714.2 157,-695.2 119,-695.2"/>
+<polygon fill="#ffffff" stroke="transparent" points="75,-695.2 75,-714.2 111,-714.2 111,-695.2 75,-695.2"/>
+<polygon fill="none" stroke="#000000" points="75,-695.2 75,-714.2 111,-714.2 111,-695.2 75,-695.2"/>
+<text text-anchor="start" x="101.8862" y="-701.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000"> &#160;</text>
+<polygon fill="#ffffff" stroke="transparent" points="111,-695.2 111,-714.2 157,-714.2 157,-695.2 111,-695.2"/>
+<polygon fill="none" stroke="#000000" points="111,-695.2 111,-714.2 157,-714.2 157,-695.2 111,-695.2"/>
 <text text-anchor="start" x="138.4053" y="-701.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#000000">1 &gt;</text>
 </a>
 </g>
