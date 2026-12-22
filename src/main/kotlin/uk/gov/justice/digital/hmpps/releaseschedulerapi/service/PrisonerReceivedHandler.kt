@@ -2,7 +2,7 @@ package uk.gov.justice.digital.hmpps.releaseschedulerapi.service
 
 import org.springframework.stereotype.Service
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.event.PrisonerReceived
-import uk.gov.justice.digital.hmpps.releaseschedulerapi.event.PrisonerReceivedInformation.Companion.BOOKING_SWITCHED_REASON
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.event.PrisonerMovementInformation.Companion.BOOKING_SWITCHED_REASON
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.integration.nomis.MigrationClient
 
 @Service
