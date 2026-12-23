@@ -7,6 +7,7 @@ import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.readValue
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.SchedulerContext
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.MergeCalculatedReleaseDates
+import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PersonMergedHandler
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PersonUpdatedHandler
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PrisonerReceivedHandler
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.service.PrisonerReleasedHandler
@@ -18,6 +19,7 @@ class DomainEventListener(
   private val personReceived: PrisonerReceivedHandler,
   private val personReleased: PrisonerReleasedHandler,
   private val personUpdated: PersonUpdatedHandler,
+  private val personMerged: PersonMergedHandler,
   private val mergeCalculatedDates: MergeCalculatedReleaseDates,
   private val refreshReleases: RefreshReleases,
 ) {
@@ -29,7 +31,7 @@ class DomainEventListener(
         is PrisonerReleased -> personReleased.handle(event)
         is PrisonerUpdated -> personUpdated.handle(event)
         is SentenceChanged, is CalculatedReleaseDatesChanged -> mergeCalculatedDates.executeFor(event.getPersonIdentifier())
-        is PrisonerMerged -> { /* TODO: implement merge */ }
+        is PrisonerMerged -> personMerged.handle(event)
 
         is RefreshActiveReleases -> refreshReleases.active()
         is RefreshPrisonReleases -> refreshReleases.prison(event)

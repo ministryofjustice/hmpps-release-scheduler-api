@@ -11,7 +11,7 @@ class PrisonerReceivedHandler(
   private val migrationClient: MigrationClient,
 ) {
   fun handle(pre: PrisonerReceived) {
-    mergeReleaseDates.executeFor(pre.getPersonIdentifier())
+    mergeReleaseDates.executeFor(pre.additionalInformation.nomsNumber)
 
     if (pre.additionalInformation.reason == BOOKING_SWITCHED_REASON) {
       migrationClient.requestRepair(pre.additionalInformation.nomsNumber)

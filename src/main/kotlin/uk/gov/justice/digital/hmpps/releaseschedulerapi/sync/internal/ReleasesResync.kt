@@ -1,7 +1,7 @@
 package uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.internal
 
 import org.springframework.stereotype.Service
-import org.springframework.transaction.annotation.Transactional
+import org.springframework.transaction.support.TransactionTemplate
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.SchedulerContext
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.SchedulerContext.Companion.SYSTEM_USERNAME
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.context.set
@@ -22,9 +22,9 @@ import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.asEntity
 import uk.gov.justice.digital.hmpps.releaseschedulerapi.sync.updateFrom
 import java.util.UUID
 
-@Transactional
 @Service
 class ReleasesResync(
+  private val transaction: TransactionTemplate,
   private val rdRepository: ReferenceDataRepository,
   private val releaseRepository: ReleaseRepository,
   private val msa: MigrationSystemAuditRepository,
@@ -33,31 +33,33 @@ class ReleasesResync(
   fun all(personIdentifier: String, request: ResyncReleasesRequest): ResyncResponse {
     SchedulerContext.get().copy(username = SYSTEM_USERNAME, source = DataSource.NOMIS, migratingData = true).set()
     val person = personSummaryService.getWithSave(personIdentifier)
-    val rdProvider = rdRepository.rdProvider()
-    val (releaseLegacyIds, releaseIds) = request.releaseIds()
-    val existing = findAllReleases(personIdentifier, releaseIds, releaseLegacyIds)
-    val migrationAudits = msa.findAllById(existing.map { it.id })
-    val migrationAuditProvider = MigrationAuditProvider(migrationAudits)
+    val mappings = transaction.execute {
+      val rdProvider = rdRepository.rdProvider()
+      val (releaseLegacyIds, releaseIds) = request.releaseIds()
+      val existing = findAllReleases(personIdentifier, releaseIds, releaseLegacyIds)
+      val migrationAudits = msa.findAllById(existing.map { it.id })
+      val migrationAuditProvider = MigrationAuditProvider(migrationAudits)
 
-    val releaseProvider = { id: UUID?, legacyId: Long, legacySequenceNumber: Int? ->
-      existing.firstOrNull { (it.legacyBookingId == legacyId && it.legacySequenceNumber == legacySequenceNumber) || it.id == id }
-    }
-
-    val activeDpsSchedule = {
-      existing.firstOrNull {
-        it.legacySequenceNumber == null && it.legacyBookingId == null && it.status.code != ReleaseStatus.Code.COMPLETED.name
+      val releaseProvider = { id: UUID?, legacyId: Long, legacySequenceNumber: Int? ->
+        existing.firstOrNull { (it.legacyBookingId == legacyId && it.legacySequenceNumber == legacySequenceNumber) || it.id == id }
       }
+
+      val activeDpsSchedule = {
+        existing.firstOrNull {
+          it.legacySequenceNumber == null && it.legacyBookingId == null && it.status.code != ReleaseStatus.Code.COMPLETED.name
+        }
+      }
+
+      val mappings: List<ReleaseMapping> = request.releases
+        .sortedByDescending { it.created.at }
+        .mapIndexed { index, release -> release.resync(person, releaseProvider, activeDpsSchedule, rdProvider, migrationAuditProvider, index == 0) }
+
+      val toKeep = if (existing.isEmpty()) emptyList() else removeNotInResync(mappings, existing)
+      if (request.releases.isEmpty() && toKeep.isEmpty()) {
+        personSummaryService.remove(person)
+      }
+      mappings
     }
-
-    val mappings: List<ReleaseMapping> = request.releases
-      .sortedByDescending { it.created.at }
-      .mapIndexed { index, release -> release.resync(person, releaseProvider, activeDpsSchedule, rdProvider, migrationAuditProvider, index == 0) }
-
-    val toKeep = if (existing.isEmpty()) emptyList() else removeNotInResync(mappings, existing)
-    if (request.releases.isEmpty() && toKeep.isEmpty()) {
-      personSummaryService.remove(person)
-    }
-
     return ResyncResponse(mappings)
   }
 

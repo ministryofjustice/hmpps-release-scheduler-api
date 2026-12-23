@@ -15,9 +15,9 @@ class PrisonerReleasedHandler(
   @Transactional
   fun handle(pre: PrisonerReleased) {
     if (pre.additionalInformation.reason !in PERMANENT_RELEASES) return
-
+    val rdProvider = rdRepository.rdProvider()
     releaseRepository.findActiveRelease(pre.getPersonIdentifier())
-      ?.apply(CompleteRelease, rdRepository.rdProvider())
+      ?.apply(CompleteRelease, rdProvider)
   }
 
   companion object {
