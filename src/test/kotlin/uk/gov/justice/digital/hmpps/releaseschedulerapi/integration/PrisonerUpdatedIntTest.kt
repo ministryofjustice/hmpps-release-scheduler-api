@@ -38,7 +38,7 @@ class PrisonerUpdatedIntTest(
     waitUntil { (findPersonSummary(person.identifier)?.version ?: 0) > 0 }
 
     val updated = requireNotNull(findPersonSummary(person.identifier))
-    updated.verifyAgainst(newDetail)
+    updated verifyAgainst newDetail
   }
 
   @Test
@@ -53,7 +53,7 @@ class PrisonerUpdatedIntTest(
     waitUntil { (findPersonSummary(person.identifier)?.version ?: 0) > 0 }
 
     val updated = requireNotNull(findPersonSummary(person.identifier))
-    updated.verifyAgainst(newDetail)
+    updated verifyAgainst newDetail
     assertThat(updated.prisonCode).isEqualTo(prisonCode)
   }
 
@@ -69,7 +69,7 @@ class PrisonerUpdatedIntTest(
     waitUntil { (findPersonSummary(person.identifier)?.version ?: 0) > 0 }
 
     val updated = requireNotNull(findPersonSummary(person.identifier))
-    updated.verifyAgainst(newDetail)
+    updated verifyAgainst newDetail
     assertThat(updated.prisonCode).isEqualTo("OUT")
   }
 

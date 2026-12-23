@@ -19,7 +19,7 @@ class MergeCalculatedReleaseDates(
   private val releaseRepository: ReleaseRepository,
 ) {
   fun executeFor(personIdentifier: String) {
-    val releaseDates = crdClient.getReleaseDates(personIdentifier).dates
+    val releaseDates = crdClient.getReleaseDates(personIdentifier)?.dates ?: return
     val person = personSummaryService.getWithSave(personIdentifier)
     transactionTemplate.executeWithoutResult {
       val rdProvider = rdRepository.rdProvider()

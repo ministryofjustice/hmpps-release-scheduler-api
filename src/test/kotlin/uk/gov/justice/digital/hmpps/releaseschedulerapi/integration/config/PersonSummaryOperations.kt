@@ -21,7 +21,7 @@ interface PersonSummaryOperations {
       prisonCode: String = prisonCode(),
     ): PersonSummary = PersonSummary(firstName, lastName, prisonCode, personIdentifier)
 
-    fun PersonSummary.verifyAgainst(prisoner: Prisoner) {
+    infix fun PersonSummary.verifyAgainst(prisoner: Prisoner) {
       assertThat(identifier).isEqualTo(prisoner.prisonerNumber)
       assertThat(firstName).isEqualTo(prisoner.firstName)
       assertThat(lastName).isEqualTo(prisoner.lastName)
