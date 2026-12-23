@@ -33,6 +33,18 @@ class CalculateReleaseDatesMockServer : WireMockServer(mockServerConfig(8070)) {
     return releaseDates
   }
 
+  fun givenReleaseDatesNotFound(personIdentifier: String) {
+    stubFor(
+      get(urlPathEqualTo("/person/$personIdentifier/release-dates"))
+        .withBearerToken()
+        .willReturn(
+          aResponse()
+            .withHeader("Content-Type", "application/json")
+            .withStatus(404),
+        ),
+    )
+  }
+
   companion object {
     fun releaseDate(type: ReleaseDateType, date: LocalDate = LocalDate.now().plusDays(14)) = InboundReleaseDate(type.name, date)
   }
